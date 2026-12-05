@@ -11,19 +11,19 @@ export const POLICY_META: Record<
   siloed: {
     label: 'Siloed Ordering',
     short: 'Siloed',
-    color: '#D68C80',
+    color: '#C84B31',
     description: 'Each tier only sees downstream orders and underweights in-transit pipeline (classic Beer Game).',
   },
   eoq_safety: {
     label: 'EOQ + Safety Stock',
     short: 'EOQ + SS',
-    color: '#95A5C6',
+    color: '#2B5B84',
     description: 'Classical (s, Q) reorder point with dynamic local safety stock and full pipeline accounting.',
   },
   shared_pos: {
     label: 'Shared POS (MIS)',
     short: 'Shared POS',
-    color: '#9FB898',
+    color: '#2E7D5B',
     description: 'All tiers share live retail POS demand and echelon pipeline visibility via MIS integration.',
   },
 };

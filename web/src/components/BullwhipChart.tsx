@@ -42,28 +42,28 @@ export function BullwhipChart({ result, demands, week, config, onSelectWeek }: P
     : 0;
 
   return (
-    <div className="rounded-2xl border border-[#242730] bg-[#16181D] p-5">
+    <div className="rounded-xl border border-[#E2E0D8] bg-[#FFFFFF] p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div>
-          <h2 className="text-sm font-medium text-[#EDEAE2] tracking-tight">
-            order amplification across tiers (bullwhip wave)
+          <h2 className="text-sm font-semibold text-[#18191B] tracking-tight">
+            Order amplification across tiers
           </h2>
-          <p className="text-xs text-[#8D909A]">
-            click any week on the chart to inspect tier inventory and pipeline state
+          <p className="text-xs text-[#646873]">
+            Click any week to inspect inventory and pipeline state
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono text-[#A6A49E]">
+        <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono text-[#4C505B]">
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-0.5 bg-[#EDEAE2] inline-block" /> customer pos
+            <span className="w-3 h-0.5 border-t-2 border-dashed border-[#18191B] inline-block" /> Customer POS
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-0.5 bg-[#9FB898] inline-block" /> retail
+            <span className="w-2.5 h-0.5 bg-[#2E7D5B] inline-block" /> Retail
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-0.5 bg-[#95A5C6] inline-block" /> warehouse
+            <span className="w-2.5 h-0.5 bg-[#2B5B84] inline-block" /> Warehouse
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-0.5 bg-[#D68C80] inline-block" /> factory
+            <span className="w-2.5 h-0.5 bg-[#C84B31] inline-block" /> Factory
           </span>
         </div>
       </div>
@@ -85,10 +85,10 @@ export function BullwhipChart({ result, demands, week, config, onSelectWeek }: P
               y={padT}
               width={Math.max(4, shockX2 - shockX1)}
               height={H - padT - padB}
-              fill="#95A5C6"
-              fillOpacity="0.10"
+              fill="#2B5B84"
+              fillOpacity="0.09"
             />
-            <text x={shockX1 + 4} y={padT + 12} fill="#95A5C6" fontSize="9.5" fontFamily="monospace">
+            <text x={shockX1 + 4} y={padT + 12} fill="#2B5B84" fontSize="9.5" fontFamily="monospace">
               SHOCK
             </text>
           </g>
@@ -101,10 +101,10 @@ export function BullwhipChart({ result, demands, week, config, onSelectWeek }: P
               y={padT}
               width={Math.max(4, outageX2 - outageX1)}
               height={H - padT - padB}
-              fill="#D68C80"
-              fillOpacity="0.11"
+              fill="#C84B31"
+              fillOpacity="0.10"
             />
-            <text x={outageX1 + 4} y={padT + 12} fill="#D68C80" fontSize="9.5" fontFamily="monospace">
+            <text x={outageX1 + 4} y={padT + 12} fill="#C84B31" fontSize="9.5" fontFamily="monospace">
               OUTAGE
             </text>
           </g>
@@ -117,14 +117,14 @@ export function BullwhipChart({ result, demands, week, config, onSelectWeek }: P
               y1={yPos(val)}
               x2={W - padR}
               y2={yPos(val)}
-              stroke="#242730"
+              stroke="#EAE8E1"
               strokeWidth="1"
             />
             <text
               x={padL - 8}
               y={yPos(val) + 3}
               textAnchor="end"
-              fill="#6E727F"
+              fill="#7A7E8A"
               fontSize="10"
               fontFamily="monospace"
             >
@@ -139,7 +139,7 @@ export function BullwhipChart({ result, demands, week, config, onSelectWeek }: P
             x={xPos(w - 1)}
             y={H - 6}
             textAnchor="middle"
-            fill="#6E727F"
+            fill="#7A7E8A"
             fontSize="10"
             fontFamily="monospace"
           >
@@ -147,12 +147,12 @@ export function BullwhipChart({ result, demands, week, config, onSelectWeek }: P
           </text>
         ))}
 
-        <polyline fill="none" stroke="#D68C80" strokeWidth="1.9" points={toPolyline(factoryOrders)} />
-        <polyline fill="none" stroke="#95A5C6" strokeWidth="1.5" strokeOpacity="0.85" points={toPolyline(warehouseOrders)} />
-        <polyline fill="none" stroke="#9FB898" strokeWidth="1.5" strokeOpacity="0.85" points={toPolyline(retailOrders)} />
+        <polyline fill="none" stroke="#C84B31" strokeWidth="2" points={toPolyline(factoryOrders)} />
+        <polyline fill="none" stroke="#2B5B84" strokeWidth="1.6" strokeOpacity="0.9" points={toPolyline(warehouseOrders)} />
+        <polyline fill="none" stroke="#2E7D5B" strokeWidth="1.6" strokeOpacity="0.9" points={toPolyline(retailOrders)} />
         <polyline
           fill="none"
-          stroke="#EDEAE2"
+          stroke="#18191B"
           strokeWidth="1.6"
           strokeDasharray="4 3"
           points={toPolyline(demands)}
@@ -163,12 +163,12 @@ export function BullwhipChart({ result, demands, week, config, onSelectWeek }: P
           y1={padT}
           x2={xPos(week - 1)}
           y2={H - padB}
-          stroke="#EDEAE2"
-          strokeOpacity="0.45"
+          stroke="#18191B"
+          strokeOpacity="0.35"
           strokeWidth="1"
         />
-        <circle cx={xPos(week - 1)} cy={yPos(factoryOrders[week - 1] ?? 0)} r="3.5" fill="#D68C80" />
-        <circle cx={xPos(week - 1)} cy={yPos(demands[week - 1] ?? 0)} r="3.2" fill="#EDEAE2" />
+        <circle cx={xPos(week - 1)} cy={yPos(factoryOrders[week - 1] ?? 0)} r="3.5" fill="#C84B31" />
+        <circle cx={xPos(week - 1)} cy={yPos(demands[week - 1] ?? 0)} r="3.2" fill="#18191B" />
       </svg>
     </div>
   );

@@ -31,28 +31,28 @@ export function PolicyComparison({ comparison, activePolicy, onSelectPolicy, mon
               key={p}
               type="button"
               onClick={() => onSelectPolicy(p)}
-              className={`text-left rounded-2xl border p-4 transition-all cursor-pointer ${
+              className={`text-left rounded-xl border p-4 transition-all cursor-pointer shadow-[0_1px_2px_rgba(0,0,0,0.03)] ${
                 isActive
-                  ? 'border-[#EDEAE2]/35 bg-[#1B1E25]'
-                  : 'border-[#242730] bg-[#16181D] hover:border-[#343846]'
+                  ? 'border-[#18191B] bg-[#FFFFFF] ring-1 ring-[#18191B]/10'
+                  : 'border-[#E2E0D8] bg-[#FFFFFF] hover:border-[#B9B6AC]'
               }`}
             >
               <div className="flex items-center justify-between mb-2">
-                <span className="inline-flex items-center gap-2 text-xs font-medium text-[#EDEAE2]">
-                  <span className="w-2 h-2 rounded-full" style={{ backgroundColor: meta.color }} />
+                <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#18191B]">
+                  <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: meta.color }} />
                   {meta.label}
                 </span>
                 {isActive && (
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#262A34] text-[#EDEAE2]">
-                    viewing
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-[#18191B] text-[#FFFFFF]">
+                    Active
                   </span>
                 )}
               </div>
 
-              <div className="text-2xl font-semibold tracking-tight text-[#EDEAE2] font-mono">
+              <div className="text-2xl font-semibold tracking-tight text-[#18191B] font-mono">
                 ${Math.round(m.totalCost).toLocaleString()}
               </div>
-              <div className="h-1.5 rounded-full bg-[#22252E] overflow-hidden mt-2 mb-3">
+              <div className="h-1.5 rounded-full bg-[#ECEAE3] overflow-hidden mt-2 mb-3">
                 <div
                   className="h-full rounded-full"
                   style={{ width: `${costWidth}%`, backgroundColor: meta.color }}
@@ -61,16 +61,16 @@ export function PolicyComparison({ comparison, activePolicy, onSelectPolicy, mon
 
               <div className="grid grid-cols-3 gap-2 text-[11px]">
                 <div>
-                  <div className="text-[#7E828E]">bullwhip</div>
-                  <div className="font-mono text-[#EDEAE2]">{m.bullwhipRatio.toFixed(2)}x</div>
+                  <div className="text-[#646873]">Bullwhip</div>
+                  <div className="font-mono font-medium text-[#18191B]">{m.bullwhipRatio.toFixed(2)}x</div>
                 </div>
                 <div>
-                  <div className="text-[#7E828E]">fill rate</div>
-                  <div className="font-mono text-[#EDEAE2]">{m.fillRatePct.toFixed(1)}%</div>
+                  <div className="text-[#646873]">Fill rate</div>
+                  <div className="font-mono font-medium text-[#18191B]">{m.fillRatePct.toFixed(1)}%</div>
                 </div>
                 <div>
-                  <div className="text-[#7E828E]">inv days</div>
-                  <div className="font-mono text-[#EDEAE2]">{m.avgInventoryDays}d</div>
+                  <div className="text-[#646873]">Inv. days</div>
+                  <div className="font-mono font-medium text-[#18191B]">{m.avgInventoryDays}d</div>
                 </div>
               </div>
             </button>
@@ -78,56 +78,56 @@ export function PolicyComparison({ comparison, activePolicy, onSelectPolicy, mon
         })}
       </div>
 
-      <div className="rounded-xl border border-[#9FB898]/25 bg-[#151A16] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-        <span className="text-[#C8D6C3]">
-          MIS real-time POS sharing cuts total supply chain cost by{' '}
-          <strong className="font-mono text-[#EDEAE2]">
+      <div className="rounded-xl border border-[#2E7D5B]/25 bg-[#EEF6F1] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span className="text-[#1F4A37]">
+          Sharing retail POS demand cuts total supply chain cost by{' '}
+          <strong className="font-mono text-[#133526]">
             ${Math.round(comparison.misSavings.costSaved).toLocaleString()} ({comparison.misSavings.costSavedPct}%)
           </strong>{' '}
-          vs siloed ordering, while dropping factory order variance from{' '}
-          <span className="font-mono text-[#E8A598]">
+          vs siloed ordering, dropping factory order variance from{' '}
+          <span className="font-mono font-semibold text-[#C84B31]">
             {comparison.policies.siloed.metrics.bullwhipRatio.toFixed(2)}x
           </span>{' '}
           to{' '}
-          <span className="font-mono text-[#9FB898]">
+          <span className="font-mono font-semibold text-[#2E7D5B]">
             {comparison.policies.shared_pos.metrics.bullwhipRatio.toFixed(2)}x
           </span>
           .
         </span>
-        <span className="font-mono text-[11px] text-[#8FA78A]">
-          EOQ {comparison.policies.eoq_safety.metrics.eoqBatch} u / SS {comparison.policies.eoq_safety.metrics.safetyStock} u
+        <span className="font-mono text-[11px] text-[#35634E]">
+          EOQ {comparison.policies.eoq_safety.metrics.eoqBatch} u · SS {comparison.policies.eoq_safety.metrics.safetyStock} u
         </span>
       </div>
 
       {monteCarlo && (
-        <div className="rounded-2xl border border-[#242730] bg-[#16181D] p-4">
+        <div className="rounded-xl border border-[#E2E0D8] bg-[#FFFFFF] p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
           <div className="flex items-center justify-between mb-3">
-            <h3 className="text-xs font-medium text-[#EDEAE2]">
-              monte carlo stress test ({monteCarlo.trials} randomized demand paths)
+            <h3 className="text-xs font-semibold text-[#18191B]">
+              Monte Carlo stress test ({monteCarlo.trials} demand paths)
             </h3>
-            <span className="text-[11px] font-mono text-[#8D909A]">p50 median vs p95 tail risk</span>
+            <span className="text-[11px] font-mono text-[#646873]">p50 median vs p95 tail</span>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
-                <tr className="text-[#7E828E] border-b border-[#242730]">
-                  <th className="text-left py-2 font-normal">policy</th>
-                  <th className="text-right py-2 font-normal">p50 cost</th>
-                  <th className="text-right py-2 font-normal">p95 tail cost</th>
-                  <th className="text-right py-2 font-normal">mean bullwhip</th>
-                  <th className="text-right py-2 font-normal">mean fill rate</th>
+                <tr className="text-[#646873] border-b border-[#E2E0D8]">
+                  <th className="text-left py-2 font-medium">Policy</th>
+                  <th className="text-right py-2 font-medium">p50 cost</th>
+                  <th className="text-right py-2 font-medium">p95 tail cost</th>
+                  <th className="text-right py-2 font-medium">Mean bullwhip</th>
+                  <th className="text-right py-2 font-medium">Mean fill rate</th>
                 </tr>
               </thead>
               <tbody className="font-mono">
                 {POLICIES.map((p) => {
                   const row = monteCarlo.policies[p];
                   return (
-                    <tr key={p} className="border-b border-[#1E2129] last:border-none">
-                      <td className="py-2 font-sans text-[#EDEAE2]">{POLICY_META[p].label}</td>
-                      <td className="py-2 text-right text-[#EDEAE2]">${row.costP50.toLocaleString()}</td>
-                      <td className="py-2 text-right text-[#E8A598]">${row.costP95.toLocaleString()}</td>
-                      <td className="py-2 text-right text-[#B8B6B0]">{row.bullwhipMean.toFixed(2)}x</td>
-                      <td className="py-2 text-right text-[#9FB898]">{row.fillRateMean.toFixed(1)}%</td>
+                    <tr key={p} className="border-b border-[#F0EFEA] last:border-none">
+                      <td className="py-2 font-sans font-medium text-[#18191B]">{POLICY_META[p].label}</td>
+                      <td className="py-2 text-right text-[#18191B]">${row.costP50.toLocaleString()}</td>
+                      <td className="py-2 text-right text-[#C84B31]">${row.costP95.toLocaleString()}</td>
+                      <td className="py-2 text-right text-[#4C505B]">{row.bullwhipMean.toFixed(2)}x</td>
+                      <td className="py-2 text-right text-[#2E7D5B]">{row.fillRateMean.toFixed(1)}%</td>
                     </tr>
                   );
                 })}

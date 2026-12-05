@@ -10,7 +10,7 @@ from engine.store import export_snapshots_csv, save_scenario_comparison
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="bullwhip",
-        description="Multi-echelon supply chain digital twin and bullwhip simulator.",
+        description="4-tier supply chain and bullwhip effect simulator.",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
